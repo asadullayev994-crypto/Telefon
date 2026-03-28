@@ -1,0 +1,17 @@
+<h2>Telefonlar</h2>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Qidirish...">
+    <button>Search</button>
+</form>
+
+<a href="{% url 'phone_create' %}">+ Yangi</a>
+
+{% for phone in phones %}
+    <p>
+        {{ phone.name }} - {{ phone.brand }} - {{ phone.price }}
+
+        <a href="{% url 'phone_update' phone.id %}">Edit</a>
+        <a href="{% url 'phone_delete' phone.id %}">Delete</a>
+    </p>
+{% endfor %}
